@@ -1,0 +1,1863 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Delano Rocha | Assessoria Contábil</title>
+
+<meta name="description" content="Delano Rocha Assessoria Contábil. Soluções contábeis para empresas, MEI, profissionais e pessoas físicas. Fale pelo WhatsApp.">
+
+<meta name="theme-color" content="#122647">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #122647;
+    --gold: #884c04;
+    --cream: #fffbbb;
+    --white: #ffffff;
+    --light: #f8f7f2;
+    --text: #26364c;
+    --muted: #788394;
+    --line: rgba(18,38,71,.12);
+    --shadow: 0 25px 70px rgba(18,38,71,.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+.container {
+    width: min(1190px, 90%);
+    margin: auto;
+}
+
+/* PRELOADER / ANIMAÇÕES */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(136,76,4,.35); }
+    70% { box-shadow: 0 0 0 12px rgba(136,76,4,0); }
+    100% { box-shadow: 0 0 0 0 rgba(136,76,4,0); }
+}
+
+@keyframes softPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .45; }
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(18,38,71,.07);
+    transition: .3s;
+}
+
+.navbar {
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo strong {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: var(--navy);
+}
+
+.logo span {
+    margin-top: 7px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 700;
+    color: #536176;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-cta {
+    padding: 14px 22px;
+    border-radius: 5px;
+    background: var(--navy);
+    color: white !important;
+    transition: .3s;
+}
+
+.nav-cta:hover {
+    background: var(--gold);
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    color: var(--navy);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    padding: 155px 0 95px;
+    background:
+        radial-gradient(circle at 5% 5%, rgba(255,251,187,.48), transparent 30%),
+        linear-gradient(115deg, #fff 45%, #f7f6ef 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(136,76,4,.09);
+    border-radius: 50%;
+    right: -220px;
+    top: 100px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.04fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 27px;
+    height: 2px;
+    background: var(--gold);
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(42px, 5.2vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -3.5px;
+    font-weight: 800;
+    color: var(--navy);
+    max-width: 570px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    position: relative;
+}
+
+.hero-description {
+    margin-top: 25px;
+    max-width: 460px;
+    font-size: 16px;
+    line-height: 1.85;
+    color: #687587;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 17px 25px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: white;
+    box-shadow: 0 12px 28px rgba(136,76,4,.18);
+}
+
+.btn-primary:hover {
+    background: var(--navy);
+    transform: translateY(-4px);
+}
+
+.btn-outline {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 5px;
+}
+
+.btn-outline:hover {
+    color: var(--gold);
+}
+
+.hero-image-area {
+    position: relative;
+    min-height: 490px;
+}
+
+.hero-photo {
+    width: 100%;
+    height: 490px;
+    object-fit: cover;
+    border-radius: 5px 110px 5px 5px;
+    box-shadow: var(--shadow);
+}
+
+.photo-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px 110px 5px 5px;
+    background: linear-gradient(0deg, rgba(18,38,71,.2), transparent 55%);
+    pointer-events: none;
+}
+
+.photo-pin {
+    position: absolute;
+    top: 35px;
+    left: -22px;
+    background: var(--cream);
+    color: var(--navy);
+    padding: 13px 18px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    animation: float 5s ease-in-out infinite;
+}
+
+.photo-pin span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-right: 8px;
+    animation: softPulse 1.5s infinite;
+}
+
+.hero-sticker {
+    position: absolute;
+    right: -25px;
+    bottom: 35px;
+    width: 155px;
+    height: 155px;
+    background: var(--navy);
+    color: white;
+    border: 8px solid white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero-sticker strong {
+    font-family: 'Manrope';
+    font-size: 29px;
+    color: var(--cream);
+}
+
+.hero-sticker small {
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    max-width: 90px;
+    margin-top: 4px;
+}
+
+/* FAIXA */
+
+.trust-strip {
+    background: var(--navy);
+    color: white;
+    padding: 23px 0;
+}
+
+.trust-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.trust-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255,251,187,.5);
+    color: var(--cream);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+/* INTRO */
+
+.intro {
+    padding: 110px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    align-items: center;
+    gap: 95px;
+}
+
+.intro-visual {
+    position: relative;
+}
+
+.intro-visual img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 5px 5px 100px 5px;
+}
+
+.intro-tag {
+    position: absolute;
+    bottom: 25px;
+    right: -35px;
+    background: var(--cream);
+    padding: 20px 23px;
+    max-width: 205px;
+    box-shadow: 0 15px 35px rgba(18,38,71,.1);
+}
+
+.intro-tag strong {
+    display: block;
+    font-size: 14px;
+    color: var(--navy);
+    line-height: 1.4;
+}
+
+.intro-tag small {
+    display: block;
+    font-size: 10px;
+    color: var(--gold);
+    margin-top: 5px;
+    font-weight: 700;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.intro h2,
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(31px, 4vw, 45px);
+    line-height: 1.2;
+    letter-spacing: -1.8px;
+    color: var(--navy);
+}
+
+.intro h2 span {
+    color: var(--gold);
+}
+
+.intro p {
+    color: #697688;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-top: 22px;
+}
+
+.intro-highlight {
+    margin-top: 28px;
+    border-left: 3px solid var(--gold);
+    padding: 5px 0 5px 18px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+/* SERVIÇOS */
+
+.services {
+    padding: 105px 0 115px;
+    background: var(--light);
+    position: relative;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin-bottom: 55px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 17px;
+}
+
+.service-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: stretch;
+}
+
+.service-panel {
+    padding: 40px;
+    background: white;
+    border: 1px solid rgba(18,38,71,.06);
+    position: relative;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.service-panel:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.service-panel.dark {
+    background: var(--navy);
+    color: white;
+}
+
+.panel-number {
+    font-family: 'Manrope';
+    font-size: 54px;
+    font-weight: 800;
+    letter-spacing: -4px;
+    color: rgba(136,76,4,.18);
+    line-height: 1;
+}
+
+.dark .panel-number {
+    color: rgba(255,251,187,.25);
+}
+
+.service-panel h3 {
+    font-family: 'Manrope';
+    font-size: 23px;
+    margin: 12px 0 8px;
+    letter-spacing: -.8px;
+}
+
+.panel-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.dark .panel-subtitle {
+    color: rgba(255,255,255,.55);
+}
+
+.service-list {
+    list-style: none;
+}
+
+.service-list li {
+    display: flex;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+}
+
+.dark .service-list li {
+    border-color: rgba(255,255,255,.13);
+}
+
+.service-symbol {
+    flex-shrink: 0;
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.service-list strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.service-list p {
+    color: #7c8795;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.dark .service-list p {
+    color: rgba(255,255,255,.63);
+}
+
+.dark .service-list strong {
+    color: white;
+}
+
+.panel-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: .6px;
+}
+
+.dark .panel-footer {
+    color: var(--cream);
+}
+
+.panel-decoration {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(136,76,4,.1);
+    border-radius: 50%;
+    right: -85px;
+    top: -85px;
+}
+
+/* CHAMADA INTERMEDIÁRIA */
+
+.statement {
+    padding: 90px 0;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+}
+
+.statement-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.statement h2 {
+    font-family: 'Manrope';
+    font-size: clamp(30px, 4vw, 44px);
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    max-width: 700px;
+}
+
+.statement h2 span {
+    color: var(--gold);
+}
+
+.statement p {
+    font-size: 14px;
+    color: #6e624c;
+    margin-top: 14px;
+    line-height: 1.7;
+}
+
+.statement .btn {
+    background: var(--navy);
+    color: white;
+    flex-shrink: 0;
+}
+
+.statement .btn:hover {
+    background: var(--gold);
+    transform: translateY(-3px);
+}
+
+/* DIFERENCIAL */
+
+.differential {
+    padding: 110px 0;
+}
+
+.differential-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.differential-photo {
+    position: relative;
+}
+
+.differential-photo img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 5px 5px 5px 100px;
+}
+
+.photo-caption {
+    position: absolute;
+    left: -20px;
+    bottom: 30px;
+    background: white;
+    padding: 19px 23px;
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.photo-caption span {
+    display: block;
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.differential-content h2 {
+    font-family: 'Manrope';
+    font-size: clamp(32px, 4vw, 46px);
+    letter-spacing: -1.8px;
+    line-height: 1.2;
+}
+
+.differential-content > p {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.differential-points {
+    margin-top: 30px;
+    display: grid;
+    gap: 18px;
+}
+
+.differential-point {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.check {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+    color: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* CONTATO */
+
+.contact {
+    background: var(--navy);
+    color: white;
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(255,251,187,.12);
+    border-radius: 50%;
+    right: -180px;
+    top: -200px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 80px;
+    position: relative;
+    z-index: 2;
+}
+
+.contact .section-label {
+    color: var(--cream);
+}
+
+.contact h2 {
+    font-family: 'Manrope';
+    font-size: clamp(36px, 5vw, 55px);
+    letter-spacing: -2px;
+    line-height: 1.15;
+}
+
+.contact h2 span {
+    color: var(--cream);
+}
+
+.contact-description {
+    font-size: 14px;
+    line-height: 1.9;
+    color: rgba(255,255,255,.65);
+    margin-top: 22px;
+    max-width: 480px;
+}
+
+.contact-card {
+    padding: 35px;
+    background: white;
+    color: var(--navy);
+    border-radius: 5px;
+    position: relative;
+}
+
+.contact-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 65px;
+    height: 5px;
+    background: var(--gold);
+}
+
+.contact-card h3 {
+    font-family: 'Manrope';
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.contact-card > p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.contact-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-top: 1px solid var(--line);
+}
+
+.contact-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.contact-option small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-option strong {
+    font-size: 13px;
+}
+
+.contact-card .btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0c1b32;
+    color: white;
+    padding: 35px 0;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-logo strong {
+    font-family: 'Manrope';
+    font-size: 19px;
+    letter-spacing: -.7px;
+}
+
+.footer-logo span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--cream);
+    margin-top: 5px;
+}
+
+.footer-copy {
+    color: rgba(255,255,255,.5);
+    font-size: 11px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.footer-social a:hover {
+    color: var(--cream);
+}
+
+/* WHATSAPP FLUTUANTE */
+
+.whatsapp-float {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 61px;
+    height: 61px;
+    display: grid;
+    place-items: center;
+    background: #20c76b;
+    color: white;
+    border-radius: 50%;
+    z-index: 999;
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+    animation: pulse 2s infinite;
+    transition: .3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+.whatsapp-float svg {
+    width: 29px;
+    height: 29px;
+    fill: white;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 950px) {
+
+    .hero-grid {
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .hero-image-area,
+    .hero-photo {
+        height: 410px;
+        min-height: 410px;
+    }
+
+    .intro-grid,
+    .differential-grid {
+        gap: 45px;
+    }
+
+    .contact-grid {
+        gap: 35px;
+    }
+
+    .service-panel {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .navbar {
+        height: 75px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 5% 25px;
+        box-shadow: 0 15px 25px rgba(18,38,71,.08);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 15px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-links .nav-cta {
+        margin-top: 12px;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 120px 0 65px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 11vw, 58px);
+        letter-spacing: -2.5px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-image-area,
+    .hero-photo {
+        height: 360px;
+        min-height: 360px;
+    }
+
+    .photo-pin {
+        left: -5px;
+        top: 20px;
+    }
+
+    .hero-sticker {
+        width: 120px;
+        height: 120px;
+        right: -8px;
+        bottom: 15px;
+    }
+
+    .hero-sticker strong {
+        font-size: 24px;
+    }
+
+    .hero-sticker small {
+        font-size: 8px;
+    }
+
+    .trust-content {
+        justify-content: flex-start;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 12px;
+    }
+
+    .trust-item {
+        font-size: 10px;
+    }
+
+    .intro,
+    .differential {
+        padding: 75px 0;
+    }
+
+    .intro-grid,
+    .differential-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .intro-visual img {
+        height: 330px;
+    }
+
+    .intro-tag {
+        right: -5px;
+    }
+
+    .services {
+        padding: 75px 0;
+    }
+
+    .service-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .service-panel {
+        padding: 28px 23px;
+    }
+
+    .statement {
+        padding: 65px 0;
+    }
+
+    .statement-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .differential-photo img {
+        height: 350px;
+    }
+
+    .photo-caption {
+        left: -5px;
+    }
+
+    .contact {
+        padding: 75px 0;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .contact-card {
+        padding: 28px 22px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero-actions {
+        gap: 18px;
+    }
+
+    .btn {
+        padding: 15px 18px;
+        font-size: 11px;
+    }
+
+    .trust-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image-area,
+    .hero-photo {
+        height: 300px;
+        min-height: 300px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="#inicio" class="logo">
+            <strong>DELANO ROCHA</strong>
+            <span>ASSESSORIA CONTÁBIL</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#contato">Contato</a>
+
+            <a href="https://wa.me/5535999465241"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="nav-cta">
+                Solicitar atendimento ↗
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+    <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+
+            <div class="eyebrow">
+                ASSESSORIA CONTÁBIL
+            </div>
+
+            <h1>
+                Sua empresa merece uma contabilidade <span>que acompanha seu crescimento.</span>
+            </h1>
+
+            <p class="hero-description">
+                Soluções contábeis para empresas, MEI e pessoas físicas.
+                Mais organização para suas obrigações e tranquilidade
+                para cuidar do que realmente importa.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="https://wa.me/5535999465241?text=Olá! Gostaria de conhecer os serviços da Delano Rocha."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary">
+                    Fale pelo WhatsApp <span>↗</span>
+                </a>
+
+                <a href="#servicos" class="btn-outline">
+                    Conheça os serviços ↓
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image-area reveal">
+
+            <img
+                class="hero-photo"
+                src="https://aprova.dpgcomvoce.com.br/static/BtoAZc.webp"
+                alt="Empresários reunidos em uma reunião de negócios"
+                fetchpriority="high"
+            >
+
+            <div class="photo-overlay"></div>
+
+            <div class="photo-pin">
+                <span></span>
+                CONTABILIDADE PARA SEU NEGÓCIO
+            </div>
+
+            <div class="hero-sticker">
+                <strong>DR</strong>
+                <small>Compromisso com sua organização</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAIXA DE SERVIÇOS -->
+
+<section class="trust-strip">
+
+    <div class="container trust-content">
+
+        <div class="trust-item">
+            <div class="trust-icon">✓</div>
+            Empresas
+        </div>
+
+        <div class="trust-item">
+            <div class="trust-icon">✓</div>
+            MEI
+        </div>
+
+        <div class="trust-item">
+            <div class="trust-icon">✓</div>
+            Pessoas físicas
+        </div>
+
+        <div class="trust-item">
+            <div class="trust-icon">✓</div>
+            Empregadores domésticos
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SOBRE -->
+
+<section class="intro" id="sobre">
+
+    <div class="container intro-grid">
+
+        <div class="intro-visual reveal">
+
+            <img
+                src="https://static.wixstatic.com/media/96c69b_fc1943943c4e4f76a1f8572341c5ed5d~mv2.png/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/pworld10_A_group_of_diverse_entreprenuers_in_a_meeting_at_a_cof_34c633a6-aa30-4951-a681-65.png"
+                alt="Empresários felizes conversando e planejando seus negócios"
+                loading="lazy"
+            >
+
+            <div class="intro-tag">
+                <strong>Organização para decidir. Segurança para avançar.</strong>
+                <small>DELANO ROCHA · CONTABILIDADE</small>
+            </div>
+
+        </div>
+
+
+        <div class="intro-content reveal">
+
+            <div class="section-label">
+                MAIS QUE CONTABILIDADE
+            </div>
+
+            <h2>
+                Cuidamos da parte contábil para você <span>seguir em frente.</span>
+            </h2>
+
+            <p>
+                Administrar um negócio envolve decisões, responsabilidades
+                e diversas obrigações. Ter o acompanhamento contábil adequado
+                faz diferença na rotina de quem empreende.
+            </p>
+
+            <p>
+                A Delano Rocha oferece serviços contábeis para empresas,
+                microempreendedores individuais e pessoas físicas,
+                com soluções que atendem diferentes necessidades.
+            </p>
+
+            <div class="intro-highlight">
+                Da abertura da empresa às obrigações fiscais,
+                conte com orientação contábil para cada etapa.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVIÇOS -->
+
+<section class="services" id="servicos">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="section-label">
+                NOSSAS SOLUÇÕES
+            </div>
+
+            <h2>
+                Serviços contábeis para diferentes necessidades.
+            </h2>
+
+            <p>
+                Seja para formalizar seu negócio, manter as obrigações em dia
+                ou organizar sua vida fiscal, encontre o suporte contábil
+                adequado para sua situação.
+            </p>
+
+        </div>
+
+
+        <div class="service-layout">
+
+
+            <!-- EMPRESAS E MEI -->
+
+            <div class="service-panel reveal">
+
+                <div class="panel-decoration"></div>
+
+                <div class="panel-number">01</div>
+
+                <h3>Empresas e MEI</h3>
+
+                <div class="panel-subtitle">
+                    Estrutura e acompanhamento para o seu negócio.
+                </div>
+
+                <ul class="service-list">
+
+                    <li>
+
+                        <div class="service-symbol">↗</div>
+
+                        <div>
+                            <strong>Abertura e Legalização</strong>
+
+                            <p>
+                                Formalização de negócios, obtenção de CNPJ
+                                e registros para MEI e demais portes empresariais.
+                            </p>
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="service-symbol">%</div>
+
+                        <div>
+                            <strong>Assessoria Fiscal e Tributária</strong>
+
+                            <p>
+                                Acompanhamento fiscal, faturamento,
+                                SIMEI e orientação sobre obrigações
+                                junto à Receita Federal.
+                            </p>
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="service-symbol">▤</div>
+
+                        <div>
+                            <strong>Relatórios Contábeis</strong>
+
+                            <p>
+                                Elaboração e assinatura técnica de balanços,
+                                demonstrativos e relatórios contábeis obrigatórios.
+                            </p>
+                        </div>
+
+                    </li>
+
+                </ul>
+
+                <div class="panel-footer">
+                    <span>SOLUÇÕES PARA NEGÓCIOS</span>
+                    <span>01 / 02</span>
+                </div>
+
+            </div>
+
+
+            <!-- PESSOAS FÍSICAS -->
+
+            <div class="service-panel dark reveal">
+
+                <div class="panel-decoration"></div>
+
+                <div class="panel-number">02</div>
+
+                <h3>Pessoas físicas e empregadores</h3>
+
+                <div class="panel-subtitle">
+                    Orientação para suas obrigações pessoais e trabalhistas.
+                </div>
+
+                <ul class="service-list">
+
+                    <li>
+
+                        <div class="service-symbol">R$</div>
+
+                        <div>
+                            <strong>Imposto de Renda (IRPF)</strong>
+
+                            <p>
+                                Preparação, envio e regularização da
+                                declaração anual do Imposto de Renda.
+                            </p>
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="service-symbol">✓</div>
+
+                        <div>
+                            <strong>Empregados Domésticos</strong>
+
+                            <p>
+                                Orientação trabalhista, registro e
+                                acompanhamento das obrigações legais
+                                do empregador doméstico.
+                            </p>
+                        </div>
+
+                    </li>
+
+                </ul>
+
+                <div class="panel-footer">
+                    <span>ATENDIMENTO PERSONALIZADO</span>
+                    <span>02 / 02</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHAMADA -->
+
+<section class="statement">
+
+    <div class="container statement-content">
+
+        <div class="reveal">
+
+            <div class="section-label">
+                PRECISA DE ATENDIMENTO CONTÁBIL?
+            </div>
+
+            <h2>
+                Seu negócio tem necessidades específicas.
+                <span>Vamos conversar?</span>
+            </h2>
+
+            <p>
+                Entre em contato e consulte as soluções adequadas
+                para sua empresa ou situação pessoal.
+            </p>
+
+        </div>
+
+        <a href="https://wa.me/5535999465241?text=Olá! Gostaria de solicitar um orçamento."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn reveal">
+            Solicitar orçamento ↗
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- DIFERENCIAL / CONEXÃO -->
+
+<section class="differential">
+
+    <div class="container differential-grid">
+
+        <div class="differential-photo reveal">
+
+            <img
+                src="https://www.wpb.org/files/assets/city/v/2/mayors-office/images/small-minority-women-business-programs.jpg"
+                alt="Empreendedores trabalhando juntos em ambiente empresarial"
+                loading="lazy"
+            >
+
+            <div class="photo-caption">
+                Seu negócio em boas mãos.
+                <span>DELANO ROCHA ASSESSORIA CONTÁBIL</span>
+            </div>
+
+        </div>
+
+
+        <div class="differential-content reveal">
+
+            <div class="section-label">
+                PARA QUEM EMPREENDE
+            </div>
+
+            <h2>
+                Mais clareza para cuidar das obrigações e planejar os próximos passos.
+            </h2>
+
+            <p>
+                Uma rotina empresarial exige atenção aos detalhes.
+                Ter os registros organizados e as obrigações acompanhadas
+                ajuda a manter seu negócio em ordem.
+            </p>
+
+            <div class="differential-points">
+
+                <div class="differential-point">
+                    <span class="check">✓</span>
+                    Abertura e formalização de negócios.
+                </div>
+
+                <div class="differential-point">
+                    <span class="check">✓</span>
+                    Acompanhamento fiscal e tributário.
+                </div>
+
+                <div class="differential-point">
+                    <span class="check">✓</span>
+                    Relatórios e demonstrativos contábeis.
+                </div>
+
+                <div class="differential-point">
+                    <span class="check">✓</span>
+                    Serviços para pessoas físicas e empregadores.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTATO -->
+
+<section class="contact" id="contato">
+
+    <div class="container contact-grid">
+
+        <div class="reveal">
+
+            <div class="section-label">
+                FALE COM A DELANO ROCHA
+            </div>
+
+            <h2>
+                Vamos cuidar da sua contabilidade <span>?</span>
+            </h2>
+
+            <p class="contact-description">
+                Tem dúvidas sobre algum serviço ou precisa de um orçamento?
+                Entre em contato diretamente pelo WhatsApp ou acompanhe
+                nosso trabalho no Instagram.
+            </p>
+
+        </div>
+
+
+        <div class="contact-card reveal">
+
+            <h3>Entre em contato</h3>
+
+            <p>
+                Escolha o canal de atendimento e envie sua solicitação.
+            </p>
+
+
+            <div class="contact-option">
+
+                <div class="contact-icon">☎</div>
+
+                <div>
+                    <small>WhatsApp / Telefone</small>
+                    <strong>(35) 99946-5241</strong>
+                </div>
+
+            </div>
+
+
+            <div class="contact-option">
+
+                <div class="contact-icon">◎</div>
+
+                <div>
+                    <small>Instagram</small>
+                    <strong>@delanorocha.contabil</strong>
+                </div>
+
+            </div>
+
+
+            <a href="https://wa.me/5535999465241?text=Olá! Gostaria de informações sobre os serviços contábeis."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                Iniciar conversa no WhatsApp ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container footer-content">
+
+        <a href="#inicio" class="footer-logo">
+            <strong>DELANO ROCHA</strong>
+            <span>ASSESSORIA CONTÁBIL</span>
+        </a>
+
+        <div class="footer-copy">
+            © <span id="year"></span> Delano Rocha. Todos os direitos reservados.
+        </div>
+
+        <div class="footer-social">
+
+            <a href="https://www.instagram.com/delanorocha.contabil/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Instagram ↗
+            </a>
+
+            <a href="https://wa.me/5535999465241"
+               target="_blank"
+               rel="noopener noreferrer">
+                WhatsApp ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- WHATSAPP FLUTUANTE -->
+
+<a href="https://wa.me/5535999465241?text=Olá! Gostaria de atendimento contábil."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Falar com a Delano Rocha pelo WhatsApp">
+
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 .5A15.5 15.5 0 0 0 2.65 23.9L.5 31.5l7.8-2.05A15.5 15.5 0 1 0 16 .5zm0 28.3a12.7 12.7 0 0 1-6.47-1.77l-.46-.27-4.62 1.21 1.24-4.5-.3-.48A12.75 12.75 0 1 1 16 28.8zm7-9.54c-.38-.19-2.25-1.1-2.6-1.22-.35-.13-.6-.19-.85.19-.25.38-.97 1.22-1.19 1.47-.22.25-.44.28-.82.09-.38-.19-1.6-.59-3.04-1.88-1.12-1-1.88-2.24-2.1-2.62-.22-.38-.02-.58.17-.77.17-.17.38-.44.57-.66.19-.22.25-.38.38-.63.12-.25.06-.47-.03-.66-.1-.19-.85-2.05-1.16-2.81-.3-.73-.62-.63-.85-.64l-.73-.01c-.25 0-.66.09-1.01.47-.35.38-1.32 1.29-1.32 3.15s1.35 3.65 1.54 3.9c.19.25 2.66 4.07 6.45 5.71.9.39 1.6.63 2.15.81.9.29 1.72.25 2.37.15.72-.11 2.25-.92 2.57-1.81.32-.9.32-1.67.22-1.82-.1-.16-.35-.25-.73-.44z"/>
+    </svg>
+
+</a>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MENU MOBILE
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', function() {
+
+    const isOpen = navLinks.classList.toggle('open');
+
+    menuToggle.setAttribute('aria-expanded', isOpen);
+    menuToggle.textContent = isOpen ? '×' : '☰';
+
+});
+
+
+// FECHAR MENU AO CLICAR EM UM LINK
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+
+    link.addEventListener('click', () => {
+
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+
+    });
+
+});
+
+
+// ANIMAÇÃO AO ROLAR A PÁGINA
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+
+
+// ANO AUTOMÁTICO
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
